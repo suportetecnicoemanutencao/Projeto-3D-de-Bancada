@@ -1,0 +1,28 @@
+PROJETO 3D DE BANCADA — NEBULIZE (Netlify + Google Gemini)
+
+Conteúdo da pasta
+  public/index.html                      app (desenho 3D + envio de foto)
+  netlify/functions/analisar-foto.mts    função que manda a foto para o Gemini
+  netlify.toml                           configuração do Netlify
+
+1) Chave do Gemini
+   - Acesse https://aistudio.google.com/apikey e crie uma chave (conta Google da empresa).
+   - No Netlify: projeto > Project configuration > Environment variables > Add a variable
+       Key:   GEMINI_API_KEY
+       Value: (a chave)
+       Scopes: marque Functions
+   - Opcional: GEMINI_MODEL para trocar o modelo (padrão: gemini-3.6-flash).
+
+2) Publicar (a função NÃO sobe arrastando o .zip — use um dos caminhos abaixo)
+   Opção A — Netlify CLI (precisa do Node.js instalado: https://nodejs.org)
+     Abra o terminal dentro desta pasta e rode:
+       npx netlify-cli login
+       npx netlify-cli link        (escolha o projeto existente)
+       npx netlify-cli deploy --prod
+   Opção B — GitHub
+     Suba esta pasta para um repositório e conecte em Netlify > Add new project > Import from Git.
+     Cada envio ao GitHub publica de novo sozinho.
+
+3) Depois de cadastrar ou trocar a chave, publique de novo (passo 2).
+
+Sem a chave, o app continua funcionando: esconde a foto e gera o 3D só com as medidas.
