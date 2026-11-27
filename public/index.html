@@ -223,7 +223,7 @@ const geminiSample={json:async(prompt,{images,signal})=>{
   let r; try{r=await fetch(FN,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt,images:imgs}),signal})}
   catch(e){throw {code:e?.name==="AbortError"?"cancelled":"rede"}}
   const d=await r.json().catch(()=>({}));
-  if(!r.ok||d.error) throw {code:d.error||"gemini"};
+  if(!r.ok||d.error) throw {code:d.error||"gemini",detail:[d.status?"HTTP "+d.status:"",d.modelo,d.detail||d.motivo].filter(Boolean).join(" · ")||("HTTP "+r.status)};
   return d.resultado;
 }};
 const $ = s=>document.querySelector(s);
@@ -435,7 +435,7 @@ async function gerar(modo){
     $("#secViz").scrollIntoView({behavior:"smooth",block:"start"});
   }catch(e){
     const msg=e?.message==="timeout"?"O projeto 3D não carregou aqui. Tente “Abrir em tela cheia” ou recarregue a página.":ERR[e?.code]||"A IA não devolveu uma análise válida. Tente de novo ou use “Gerar só com as medidas”.";
-    st.innerHTML=`<div class="note ${e?.code==="cancelled"?"warn":"err"}">${esc(msg)}</div>`;
+    st.innerHTML=`<div class="note ${e?.code==="cancelled"?"warn":"err"}">${esc(msg)}${e?.detail?`<br><small style="font-weight:400">Detalhe: ${esc(e.detail)}</small>`:""}</div>`;
   }finally{setGenBusy(false)}
 }
 function renderGen(){
